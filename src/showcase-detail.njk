@@ -1,0 +1,584 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: showcaseDetails
+  size: 1
+  alias: project
+permalink: "/showcase/{{ project.slug }}/"
+eleventyComputed:
+  title: "{{ project.title }} — CX Technology Showcase"
+  description: "{{ project.summary }}"
+---
+
+<main data-barba-namespace="showcase-detail" data-barba="container" data-page-theme="light" class="cx-sd-main main">
+  <style>
+    .cx-sd-main {
+      background-color: var(--color-golden-straw, #EFE9DC);
+      color: var(--color-text-on-golden-straw, #1A1A18);
+    }
+    .cx-sd-wrap {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 3vw, 2.5rem);
+      box-sizing: border-box;
+    }
+    .cx-sd-topbar {
+      padding-top: clamp(5.75rem, 8vw, 7.25rem);
+      padding-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(26, 26, 24, 0.12);
+    }
+    .cx-sd-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      background-color: #1A1A18;
+      color: #EFE9DC;
+      font-family: 'Haffer Mono', ui-monospace, monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    .cx-sd-back-btn:hover {
+      background-color: #E0A16C;
+      color: #18120C;
+      transform: translateX(-2px);
+    }
+    .cx-sd-breadcrumb {
+      font-family: 'Haffer Mono', ui-monospace, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #4D4D49;
+    }
+
+    /* TOP PRICING SECTION */
+    .cx-sd-pricing {
+      padding: clamp(2rem, 4vw, 3.25rem) 0;
+      border-bottom: 1px solid rgba(26, 26, 24, 0.12);
+    }
+    .cx-sd-pricing__head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+    .cx-sd-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(177, 182, 162, 0.28);
+      color: #151813;
+      font-family: 'Haffer Mono', ui-monospace, monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .cx-sd-pricing__title {
+      margin: 0.65rem 0 0;
+      font-family: 'Haffer VF', system-ui, sans-serif;
+      font-size: clamp(1.65rem, 3vw, 2.5rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: #1A1A18;
+    }
+    .cx-sd-pricing__sub {
+      margin: 0;
+      max-width: 420px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #4D4D49;
+    }
+    .cx-sd-pricing__grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .cx-sd-plan {
+      background: #FFFFFF;
+      border: 1px solid rgba(26, 26, 24, 0.12);
+      border-radius: 1.15rem;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .cx-sd-plan.is--featured {
+      background: #1A1A18;
+      color: #EFE9DC;
+      border-color: #1A1A18;
+    }
+    .cx-sd-plan__tag {
+      font-family: 'Haffer Mono', ui-monospace, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #E0A16C;
+      font-weight: 600;
+    }
+    .cx-sd-plan__name {
+      margin: 0.35rem 0 0.25rem;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .cx-sd-plan__price {
+      font-size: 2.15rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin: 0.5rem 0;
+    }
+    .cx-sd-plan__price span {
+      font-size: 0.85rem;
+      font-weight: 400;
+      opacity: 0.7;
+    }
+    .cx-sd-plan__desc {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      opacity: 0.82;
+    }
+    .cx-sd-plan__cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.75rem 1.2rem;
+      border-radius: 999px;
+      background: #E0A16C;
+      color: #18120C;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .cx-sd-plan:not(.is--featured) .cx-sd-plan__cta {
+      background: #1A1A18;
+      color: #EFE9DC;
+    }
+    .cx-sd-plan__cta:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    /* PROJECT HERO */
+    .cx-sd-hero {
+      padding: clamp(2.5rem, 5vw, 4.25rem) 0 2.5rem;
+    }
+    .cx-sd-hero__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .cx-sd-hero__title {
+      margin: 0;
+      font-family: 'Haffer VF', system-ui, sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.75rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 0.98;
+      color: #1A1A18;
+    }
+    .cx-sd-hero__tagline {
+      margin: 1.25rem 0 0;
+      max-width: 780px;
+      font-size: clamp(1.08rem, 1.8vw, 1.35rem);
+      line-height: 1.45;
+      color: #4D4D49;
+    }
+    .cx-sd-hero__actions {
+      margin-top: 1.75rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .cx-sd-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.82rem 1.45rem;
+      border-radius: 0.55rem;
+      background-color: #E0A16C;
+      color: #18120C;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+    .cx-sd-btn-primary:hover { transform: translateY(-2px); }
+    .cx-sd-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.82rem 1.45rem;
+      border-radius: 999px;
+      background-color: #1A1A18;
+      color: #EFE9DC;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .cx-sd-btn-secondary:hover {
+      background-color: #33332E;
+      transform: translateY(-2px);
+    }
+    .cx-sd-credits {
+      margin-top: 1.75rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .cx-sd-credit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.45rem 0.95rem 0.45rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(26, 26, 24, 0.06);
+      border: 1px solid rgba(26, 26, 24, 0.1);
+    }
+    .cx-sd-credit-pill img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .cx-sd-credit-pill strong {
+      font-size: 0.88rem;
+      display: block;
+      line-height: 1.15;
+    }
+    .cx-sd-credit-pill span {
+      font-family: 'Haffer Mono', monospace;
+      font-size: 0.72rem;
+      color: #4D4D49;
+    }
+    .cx-sd-hero__media {
+      margin-top: 2.25rem;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: #1A1A18;
+      border: 1px solid rgba(26, 26, 24, 0.12);
+    }
+    .cx-sd-hero__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* METRICS & DETAILS */
+    .cx-sd-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      padding: 2.25rem 0;
+      border-bottom: 1px solid rgba(26, 26, 24, 0.12);
+    }
+    .cx-sd-metric {
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(26, 26, 24, 0.1);
+      border-radius: 1rem;
+      padding: 1.25rem 1.5rem;
+    }
+    .cx-sd-metric__label {
+      font-family: 'Haffer Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #4D4D49;
+    }
+    .cx-sd-metric__val {
+      margin-top: 0.45rem;
+      font-size: clamp(1.25rem, 2vw, 1.65rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #1A1A18;
+    }
+
+    .cx-sd-story {
+      padding: clamp(2.5rem, 4vw, 3.75rem) 0;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(2rem, 4vw, 4rem);
+      border-bottom: 1px solid rgba(26, 26, 24, 0.12);
+    }
+    .cx-sd-story h2 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .cx-sd-story p {
+      margin: 0 0 1.75rem;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: #383834;
+    }
+    .cx-sd-deliv-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .cx-sd-deliv-list li {
+      padding: 0.85rem 1rem;
+      border-radius: 0.75rem;
+      background: rgba(177, 182, 162, 0.22);
+      border: 1px solid rgba(26, 26, 24, 0.08);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    /* RESOURCES USED */
+    .cx-sd-resources {
+      padding: clamp(2.5rem, 4vw, 3.5rem) 0;
+      border-bottom: 1px solid rgba(26, 26, 24, 0.12);
+    }
+    .cx-sd-resources__grid {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .cx-sd-res-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1.1rem 1.25rem;
+      border-radius: 0.9rem;
+      background: #FFFFFF;
+      border: 1px solid rgba(26, 26, 24, 0.1);
+      color: #1A1A18;
+      text-decoration: none;
+      font-weight: 500;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .cx-sd-res-card:hover {
+      transform: translateY(-2px);
+      border-color: #E0A16C;
+    }
+
+    /* GALLERY & BOTTOM NAV */
+    .cx-sd-gallery {
+      padding: clamp(2.5rem, 4vw, 3.5rem) 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .cx-sd-gallery__item {
+      border-radius: 1.1rem;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      border: 1px solid rgba(26, 26, 24, 0.12);
+      background: #1A1A18;
+    }
+    .cx-sd-gallery__item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cx-sd-bottom-nav {
+      padding: 2rem 0 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media screen and (max-width: 991px) {
+      .cx-sd-pricing__grid,
+      .cx-sd-metrics {
+        grid-template-columns: 1fr;
+      }
+      .cx-sd-story,
+      .cx-sd-gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <div class="cx-sd-wrap">
+    <!-- TOP RETURN TO SHOWCASE BAR -->
+    <div class="cx-sd-topbar">
+      <a href="/showcase/" class="cx-sd-back-btn">
+        <span>&larr;</span>
+        <span>Return to Showcase</span>
+      </a>
+      <span class="cx-sd-breadcrumb">Showcase / {{ project.index }} of 6 &mdash; {{ project.title }}</span>
+    </div>
+
+    <!-- PRICING SECTION AT THE TOP -->
+    <section class="cx-sd-pricing" aria-label="Membership Pricing">
+      <div class="cx-sd-pricing__head">
+        <div>
+          <span class="cx-sd-eyebrow">CX Technology Membership</span>
+          <h2 class="cx-sd-pricing__title">Unlock the resources powering {{ project.title }}</h2>
+        </div>
+        <p class="cx-sd-pricing__sub">Get instant access to all Vault components, interactive transitions, and engineering blueprints used across our Showcase.</p>
+      </div>
+      <div class="cx-sd-pricing__grid">
+        <div class="cx-sd-plan">
+          <div>
+            <span class="cx-sd-plan__tag">1 User &middot; Solo</span>
+            <h3 class="cx-sd-plan__name">Individual Access</h3>
+            <div class="cx-sd-plan__price">&euro;20 <span>/ mo billed annually</span></div>
+            <p class="cx-sd-plan__desc">Full access to all CX Vault animations, components, and production code snippets.</p>
+          </div>
+          <a href="/plans/" class="cx-sd-plan__cta">Choose Solo &rarr;</a>
+        </div>
+        <div class="cx-sd-plan is--featured">
+          <div>
+            <span class="cx-sd-plan__tag">Up to 5 Users &middot; Most Popular</span>
+            <h3 class="cx-sd-plan__name">Studio &amp; Agency</h3>
+            <div class="cx-sd-plan__price">&euro;45 <span>/ mo billed annually</span></div>
+            <p class="cx-sd-plan__desc">Built for creative teams shipping client websites, custom software, and AI-powered experiences.</p>
+          </div>
+          <a href="/plans/" class="cx-sd-plan__cta">Choose Studio &rarr;</a>
+        </div>
+        <div class="cx-sd-plan">
+          <div>
+            <span class="cx-sd-plan__tag">Enterprise &amp; Lifetime</span>
+            <h3 class="cx-sd-plan__name">Custom Architecture</h3>
+            <div class="cx-sd-plan__price">&euro;399 <span>one-time / custom</span></div>
+            <p class="cx-sd-plan__desc">Unlimited team seats, dedicated engineering support, and custom Web, Software &amp; AI/ML delivery.</p>
+          </div>
+          <a href="/plans/" class="cx-sd-plan__cta">View All Plans &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT HERO -->
+    <section class="cx-sd-hero">
+      <div class="cx-sd-hero__meta">
+        <span class="cx-sd-eyebrow">{{ project.category }} &middot; {{ project.year }}</span>
+      </div>
+      <h1 class="cx-sd-hero__title">{{ project.title }}</h1>
+      <p class="cx-sd-hero__tagline">{{ project.tagline }}</p>
+
+      <div class="cx-sd-hero__actions">
+        <a href="#project-overview" class="cx-sd-btn-primary">
+          <span>Project Breakdown</span>
+          <span>&#8599;</span>
+        </a>
+        <a href="/showcase/" class="cx-sd-btn-secondary">
+          <span>&larr; Return to Showcase</span>
+        </a>
+      </div>
+
+      <div class="cx-sd-credits">
+        {% for author in project.authors %}
+        <div class="cx-sd-credit-pill">
+          <img src="{{ author.img }}" alt="{{ author.name }}" loading="eager" />
+          <div>
+            <strong>{{ author.name }}</strong>
+            <span>{{ author.handle }} &middot; {{ author.role }}</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="cx-sd-hero__media">
+        <img src="{{ project.image }}" alt="{{ project.title }}" loading="eager" />
+      </div>
+    </section>
+
+    <!-- METRICS -->
+    <section class="cx-sd-metrics" aria-label="Project Metrics">
+      {% for m in project.metrics %}
+      <div class="cx-sd-metric">
+        <div class="cx-sd-metric__label">{{ m.label }}</div>
+        <div class="cx-sd-metric__val">{{ m.value }}</div>
+      </div>
+      {% endfor %}
+    </section>
+
+    <!-- STORY & DELIVERABLES -->
+    <section id="project-overview" class="cx-sd-story">
+      <div>
+        <h2>Overview</h2>
+        <p>{{ project.summary }}</p>
+        <h2>The Challenge</h2>
+        <p>{{ project.challenge }}</p>
+        <h2>Engineering Solution</h2>
+        <p>{{ project.solution }}</p>
+      </div>
+      <div>
+        <h2>Key Deliverables</h2>
+        <ul class="cx-sd-deliv-list">
+          {% for item in project.deliverables %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <!-- RESOURCES USED -->
+    <section class="cx-sd-resources">
+      <span class="cx-sd-eyebrow">CX Vault Modules</span>
+      <h2 class="cx-sd-pricing__title">Resources Used in {{ project.title }}</h2>
+      <div class="cx-sd-resources__grid">
+        {% for res in project.resources %}
+        <a href="/collection/" class="cx-sd-res-card">
+          <span>{{ res.name }}</span>
+          <span>&#8599;</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="cx-sd-gallery" aria-label="Project Gallery">
+      {% for gImg in project.gallery %}
+      <div class="cx-sd-gallery__item">
+        <img src="{{ gImg }}" alt="{{ project.title }} Preview {{ loop.index }}" loading="eager" />
+      </div>
+      {% endfor %}
+    </section>
+
+    <!-- BOTTOM RETURN & NEXT PROJECT -->
+    <div class="cx-sd-bottom-nav">
+      <a href="/showcase/" class="cx-sd-back-btn">
+        <span>&larr;</span>
+        <span>Return to Showcase</span>
+      </a>
+      <a href="/showcase/{{ project.nextSlug }}/" class="cx-sd-btn-primary">
+        <span>Next: {{ project.nextTitle }}</span>
+        <span>&rarr;</span>
+      </a>
+    </div>
+  </div>
+
+  {% include "components/footer.njk" %}
+</main>

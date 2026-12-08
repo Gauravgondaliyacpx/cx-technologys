@@ -1,0 +1,10 @@
+{
+  "brand": {
+    "name": "CX Technology",
+    "email": "cx@gmail.com",
+    "tagline": "Website Development, Software Development & AI/ML Development",
+    "location": "Rajkot, Gujarat, India"
+  },
+  "showcaseLimit": 50,
+  "collectionLimit": 50
+}

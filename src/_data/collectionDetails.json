@@ -1,0 +1,200 @@
+[
+  {
+    "index": "01",
+    "title": "List/Grid Toggle (Flip)",
+    "slug": "list-grid-toggle-flip",
+    "category": "Sections & Layouts",
+    "tag": "New",
+    "date": "October 28, 2026",
+    "tagline": "Smooth layout state transitions powered by GSAP Flip with zero layout thrash.",
+    "summary": "A production-ready list-to-grid toggle component that animates card geometry, typography scale, and metadata alignment seamlessly across viewports.",
+    "overview": "Switching between dense editorial list views and visual grid layouts often causes abrupt jumps. This resource captures DOM state before toggling classes and interpolates position, scale, and aspect ratio smoothly.",
+    "implementation": "Built with semantic HTML, CSS custom properties for grid columns, and a lightweight GSAP Flip controller that preserves keyboard focus and ARIA pressed states.",
+    "image": "/assets/images/resource-img/list-grid-toggle-flip-1440x900.avif",
+    "gallery": [
+      "/assets/images/resource-img/list-grid-toggle-flip-1440x900.avif",
+      "/assets/images/resource-img/showcase-slider-1440x900.avif"
+    ],
+    "specs": [
+      { "value": "60 FPS", "label": "GPU-Composited Flip" },
+      { "value": "1.8 KB", "label": "Controller Script" },
+      { "value": "WCAG AA", "label": "Keyboard & ARIA Ready" },
+      { "value": "3 Breakpoints", "label": "Fluid Grid System" }
+    ],
+    "included": [
+      "Complete HTML & CSS layout system",
+      "GSAP Flip state-capture controller",
+      "Accessible toggle button group with ARIA states",
+      "Responsive 1, 2, and 3-column breakpoints",
+      "Reduced-motion fallback support"
+    ],
+    "dependencies": ["GSAP Core", "GSAP Flip", "CSS Grid"],
+    "nextSlug": "typewriter-effect",
+    "nextTitle": "Typewriter Effect"
+  },
+  {
+    "index": "02",
+    "title": "Typewriter Effect",
+    "slug": "typewriter-effect",
+    "category": "Text Animations",
+    "tag": "New",
+    "date": "October 26, 2026",
+    "tagline": "Precision character-by-character typing with natural cadence and blinking caret.",
+    "summary": "An editorial typewriter text animation system supporting multi-phrase cycling, variable typing speed, and clean screen-reader accessibility.",
+    "overview": "Standard CSS typing animations break on multi-line wrapping and responsive viewports. This setup uses a declarative data-attribute API to animate text cleanly across any container width.",
+    "implementation": "Combines IntersectionObserver triggering with deterministic character stepping, pause durations between phrases, and an aria-live friendly static fallback.",
+    "image": "/assets/images/resource-img/typewriter-effect-1440x900-v2.avif",
+    "gallery": [
+      "/assets/images/resource-img/typewriter-effect-1440x900-v2.avif",
+      "/assets/images/resource-img/queued-scroll-reveal-1440x900-v2.avif"
+    ],
+    "specs": [
+      { "value": "0 CLS", "label": "Zero Layout Shift" },
+      { "value": "1.2 KB", "label": "Vanilla JS Module" },
+      { "value": "Auto", "label": "Viewport Triggered" },
+      { "value": "100%", "label": "Screen-Reader Safe" }
+    ],
+    "included": [
+      "Multi-phrase rotation via data attributes",
+      "Configurable typing & deleting speeds",
+      "Custom CSS caret blink animation",
+      "IntersectionObserver play/pause lifecycle",
+      "prefers-reduced-motion instant display"
+    ],
+    "dependencies": ["Vanilla JS", "IntersectionObserver", "CSS Keyframes"],
+    "nextSlug": "showcase-slider",
+    "nextTitle": "Showcase Slider"
+  },
+  {
+    "index": "03",
+    "title": "Showcase Slider",
+    "slug": "showcase-slider",
+    "category": "Sliders & Marquees",
+    "tag": "New",
+    "date": "October 21, 2026",
+    "tagline": "Draggable, inertia-driven project carousel with snap alignment and keyboard controls.",
+    "summary": "A tactile showcase slider engineered with GSAP Draggable and InertiaPlugin for effortless touch swiping, mouse dragging, and button navigation.",
+    "overview": "Portfolio and case-study carousels need physical weight without feeling sluggish. This slider pairs custom velocity snapping with active-slide progress indicators.",
+    "implementation": "Uses GSAP Draggable bounds calculation, responsive resize recalculation, and clean prev/next button state syncing.",
+    "image": "/assets/images/resource-img/showcase-slider-1440x900.avif",
+    "gallery": [
+      "/assets/images/resource-img/showcase-slider-1440x900.avif",
+      "/assets/images/resource-img/wavy-accordion-1440x900.avif"
+    ],
+    "specs": [
+      { "value": "Touch + Mouse", "label": "Unified Pointer Drag" },
+      { "value": "Inertia", "label": "Physics Snap" },
+      { "value": "Loop / Linear", "label": "Dual Mode Support" },
+      { "value": "Debounced", "label": "Resize Recalculation" }
+    ],
+    "included": [
+      "Draggable track & snap-point math",
+      "Previous / Next & dot pagination controls",
+      "Active slide & in-view attribute hooks",
+      "Grab / grabbing cursor state styling",
+      "Touch-friendly mobile spacing"
+    ],
+    "dependencies": ["GSAP Core", "GSAP Draggable", "GSAP InertiaPlugin"],
+    "nextSlug": "basic-navigation-bar-setup",
+    "nextTitle": "Basic Navigation Bar Setup"
+  },
+  {
+    "index": "04",
+    "title": "Basic Navigation Bar Setup",
+    "slug": "basic-navigation-bar-setup",
+    "category": "Navigation",
+    "tag": "New",
+    "date": "October 19, 2026",
+    "tagline": "Adaptive fixed navigation bar with scroll-direction hide/reveal and mobile drawer.",
+    "summary": "A clean, rock-solid navigation architecture featuring automatic light/dark theme switching, scroll-direction awareness, and an accessible mobile menu.",
+    "overview": "Every production site needs a navigation bar that stays out of the way while reading and remains immediately accessible when scrolling up.",
+    "implementation": "Built around lightweight scroll-direction detection, focus trapping on mobile drawer open, and ESC-key dismissal.",
+    "image": "/assets/images/resource-img/basic-navigation-bar-setup-1440x900.avif",
+    "gallery": [
+      "/assets/images/resource-img/basic-navigation-bar-setup-1440x900.avif",
+      "/assets/images/resource-img/stacked-drawer-navigation-1440x900.avif"
+    ],
+    "specs": [
+      { "value": "< 1 KB", "label": "Scroll Listener" },
+      { "value": "Dual Theme", "label": "Light & Dark Modes" },
+      { "value": "ESC / Trap", "label": "Accessible Drawer" },
+      { "value": "Sticky", "label": "Scroll-Up Reveal" }
+    ],
+    "included": [
+      "Fixed top navigation bar & responsive container",
+      "Scroll-up reveal / scroll-down hide logic",
+      "Theme-attribute switching per section",
+      "Mobile hamburger & drawer toggle",
+      "Keyboard focus management"
+    ],
+    "dependencies": ["Vanilla JS", "CSS Custom Properties"],
+    "nextSlug": "wavy-accordion",
+    "nextTitle": "Wavy Accordion"
+  },
+  {
+    "index": "05",
+    "title": "Wavy Accordion",
+    "slug": "wavy-accordion",
+    "category": "Gallery & Images",
+    "tag": "New",
+    "date": "October 14, 2026",
+    "tagline": "Interactive media accordion with elastic expansion and synchronized image reveals.",
+    "summary": "An expressive gallery accordion that expands panels with smooth easing while maintaining crisp typography and balanced spacing across screen sizes.",
+    "overview": "Ideal for feature breakdowns and visual portfolios, this component pairs clean CSS Grid row transitions with staggered image opacity reveals.",
+    "implementation": "Uses CSS grid-template-rows animation for hardware-friendly height transitions without JavaScript layout measurement.",
+    "image": "/assets/images/resource-img/wavy-accordion-1440x900.avif",
+    "gallery": [
+      "/assets/images/resource-img/wavy-accordion-1440x900.avif",
+      "/assets/images/resource-img/list-grid-toggle-flip-1440x900.avif"
+    ],
+    "specs": [
+      { "value": "CSS Grid", "label": "Auto-Height Animation" },
+      { "value": "Zero Reflow", "label": "Smooth Easing" },
+      { "value": "Multi / Single", "label": "Accordion Modes" },
+      { "value": "Responsive", "label": "Desktop & Touch" }
+    ],
+    "included": [
+      "Grid-row height transition pattern",
+      "Single-open or multi-open toggle controller",
+      "Rotating plus/minus indicator icon",
+      "Synchronized preview image swap",
+      "Full ARIA expanded/controls attributes"
+    ],
+    "dependencies": ["CSS Grid", "Vanilla JS"],
+    "nextSlug": "double-wipe-page-transition",
+    "nextTitle": "Double Wipe Page Transition"
+  },
+  {
+    "index": "06",
+    "title": "Double Wipe Page Transition",
+    "slug": "double-wipe-page-transition",
+    "category": "Page Transitions",
+    "tag": "New",
+    "date": "October 10, 2026",
+    "tagline": "Two-stage editorial page transition curtain with Barba.js lifecycle hooks.",
+    "summary": "A signature double-wipe transition system that masks route changes with layered color panels and seamlessly reinitializes page scripts.",
+    "overview": "Multi-page sites feel like cohesive web applications when route changes are choreographed. This double-wipe curtain delivers crisp timing without blocking fast navigation.",
+    "implementation": "Integrates with Barba.js leave/enter hooks and GSAP timelines to animate primary and secondary wipe layers cleanly.",
+    "image": "/assets/images/resource-img/double-wipe-page-transition-1440x900.avif",
+    "gallery": [
+      "/assets/images/resource-img/double-wipe-page-transition-1440x900.avif",
+      "/assets/images/resource-img/pixelated-image-reveal-1440x900.avif"
+    ],
+    "specs": [
+      { "value": "0.6s", "label": "Total Wipe Duration" },
+      { "value": "Barba.js", "label": "SPA-Like Routing" },
+      { "value": "2 Layers", "label": "Dual Curtain Wipe" },
+      { "value": "Auto Reset", "label": "ScrollTrigger Sync" }
+    ],
+    "included": [
+      "Dual-layer overlay HTML & CSS",
+      "Barba.js leave & enter transition hooks",
+      "GSAP CustomEase wipe choreography",
+      "Theme-aware curtain color switching",
+      "Scroll position reset & cleanup"
+    ],
+    "dependencies": ["Barba.js", "GSAP Core", "GSAP CustomEase"],
+    "nextSlug": "list-grid-toggle-flip",
+    "nextTitle": "List/Grid Toggle (Flip)"
+  }
+]

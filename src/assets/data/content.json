@@ -1,0 +1,32 @@
+{
+  "brand": {
+    "name": "CX Technology",
+    "email": "cx@gmail.com",
+    "tagline": "Website Development, Software Development & AI/ML Development",
+    "location": "Rajkot, Gujarat, India"
+  },
+  "showcaseLimit": 50,
+  "collectionLimit": 50,
+  "showcase": [
+    {"title":"Aegis Cloud Core","category":"Software Development","image":"/assets/images/showcase/project-aegis-cloud.avif","video":"/assets/videos/software-architecture.mp4","summary":"High-concurrency distributed banking core."},
+    {"title":"Synthetix AI Multi-Modal RAG","category":"AI Development","image":"/assets/images/showcase/project-synthetix-ai.avif","video":"/assets/videos/ai-development.mp4","summary":"Enterprise multi-modal retrieval engine."},
+    {"title":"Veloce Interactive Studio","category":"Web Development","image":"/assets/images/showcase/project-veloce-web.avif","video":"/assets/videos/web-transitions.mp4","summary":"Ultra-responsive 3D configurator platform."},
+    {"title":"NovaMesh Cloud Infrastructure","category":"IT Services","image":"/assets/images/showcase/project-novamesh-devops.avif","video":"/assets/videos/cloud-infrastructure.mp4","summary":"Zero-trust Kubernetes multi-cloud deployment."}
+  ],
+  "collection": [
+    {"title":"Distributed Cache & Locking Layer","category":"Software Development","image":"/assets/images/resources/res-list-grid.avif","video":"/assets/videos/software-architecture.mp4"},
+    {"title":"Fluid Barba Page Transition Engine","category":"Web Development","image":"/assets/images/resources/res-transition.avif","video":"/assets/videos/web-transitions.mp4"},
+    {"title":"LLM Token Stream Typewriter","category":"AI Development","image":"/assets/images/resources/res-typewriter.avif","video":"/assets/videos/ai-development.mp4"},
+    {"title":"Kubernetes Auto-Scaler Blueprint","category":"IT Services","image":"/assets/images/resources/res-scroll-reveal.avif","video":"/assets/videos/cloud-infrastructure.mp4"},
+    {"title":"3D Perspective Tiles Carousel","category":"Web Development","image":"/assets/images/resources/res-3d-tiles.avif","video":"/assets/videos/interactive-ui.mp4"},
+    {"title":"Interactive SVG Line Graph Engine","category":"Software Development","image":"/assets/images/resources/res-line-graph.avif","video":"/assets/videos/data-pipeline.mp4"},
+    {"title":"Bouncy Spring Content Tabs","category":"Web Development","image":"/assets/images/resources/res-tabs.avif","video":"/assets/videos/button-preview.mp4"},
+    {"title":"Stacked Drawer Navigation Bar","category":"Web Development","image":"/assets/images/resources/res-drawer-nav.avif","video":"/assets/videos/course-trailer.mp4"}
+  ],
+  "services": [
+    {"name":"Website Development","video":"/assets/videos/web-transitions.mp4"},
+    {"name":"Software Development","video":"/assets/videos/software-architecture.mp4"},
+    {"name":"AI / ML Development","video":"/assets/videos/ai-development.mp4"},
+    {"name":"IT Solutions & Cloud Services","video":"/assets/videos/cloud-infrastructure.mp4"}
+  ]
+}

@@ -1,0 +1,32 @@
+<style>
+.cx-preloader {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100svh;
+  z-index: 99999;
+  background-color: #EFE9DC;
+  color: #1A1A18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+  box-sizing: border-box;
+  overflow: hidden;
+  user-select: none;
+}
+</style>
+<div class="cx-preloader" id="cx-preloader" aria-hidden="true">
+  <div class="cx-preloader__logo" data-preloader-mark>
+    <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 540 156" fill="none" class="cx-preloader__wordmark-svg">
+      <g fill="currentColor">
+        <path d="M78 156C34.9 156 0 121.1 0 78C0 34.9 34.9 0 78 0C106.2 0 130.8 14.8 144.6 37.2L116.8 55.4C108.5 42.6 94.2 34 78 34C53.7 34 34 53.7 34 78C34 102.3 53.7 122 78 122C94.2 122 108.5 113.4 116.8 100.6L144.6 118.8C130.8 141.2 106.2 156 78 156Z" />
+        <path d="M156 6H194L228 66L262 6H300L250 80L304 150H266L228 94L190 150H152L206 80L156 6Z" />
+        <text x="325" y="60" font-family="'Haffer VF', sans-serif" font-weight="900" font-size="34" letter-spacing="4" fill="currentColor">TECH</text>
+        <text x="325" y="105" font-family="'Haffer VF', sans-serif" font-weight="500" font-size="28" letter-spacing="3" fill="currentColor">NOLOGY</text>
+        <rect x="325" y="122" width="180" height="5" rx="2.5" fill="#E0A16C" />
+      </g>
+    </svg>
+  </div>
+</div>

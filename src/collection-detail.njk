@@ -1,0 +1,580 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collectionDetails
+  size: 1
+  alias: resource
+permalink: "/collection/{{ resource.slug }}/"
+eleventyComputed:
+  title: "{{ resource.title }} — CX Technology Collection"
+  description: "{{ resource.summary }}"
+---
+
+<main data-barba-namespace="collection-detail" data-barba="container" data-page-theme="light" class="cx-cd-main main">
+  <style>
+    .cx-cd-main {
+      background-color: var(--color-golden-straw, #EFE9DC);
+      color: var(--color-text-on-golden-straw, #1A1A18);
+    }
+    .cx-cd-wrap {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 3vw, 2.5rem);
+      box-sizing: border-box;
+    }
+    .cx-cd-topbar {
+      padding-top: clamp(5.75rem, 8vw, 7.25rem);
+      padding-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(26, 26, 24, 0.12);
+    }
+    .cx-cd-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      background-color: #1A1A18;
+      color: #EFE9DC;
+      font-family: 'Haffer Mono', ui-monospace, monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    .cx-cd-back-btn:hover {
+      background-color: #E0A16C;
+      color: #18120C;
+      transform: translateX(-2px);
+    }
+    .cx-cd-breadcrumb {
+      font-family: 'Haffer Mono', ui-monospace, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(26, 26, 24, 0.65);
+    }
+
+    /* TOP PRICING SECTION */
+    .cx-cd-pricing {
+      padding: clamp(1.75rem, 3vw, 2.5rem) 0;
+      border-bottom: 1px solid rgba(26, 26, 24, 0.12);
+    }
+    .cx-cd-pricing-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .cx-cd-eyebrow {
+      font-family: 'Haffer Mono', ui-monospace, monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(26, 26, 24, 0.65);
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+    .cx-cd-pricing-title {
+      font-family: 'Haffer VF', sans-serif;
+      font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+    .cx-cd-pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .cx-cd-price-card {
+      background-color: #F6F2E8;
+      border: 1px solid rgba(26, 26, 24, 0.14);
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .cx-cd-price-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(26, 26, 24, 0.35);
+    }
+    .cx-cd-price-card.is--featured {
+      background-color: #1A1A18;
+      color: #EFE9DC;
+      border-color: #1A1A18;
+    }
+    .cx-cd-price-card.is--featured .cx-cd-eyebrow,
+    .cx-cd-price-card.is--featured .cx-cd-price-desc {
+      color: rgba(239, 233, 220, 0.72);
+    }
+    .cx-cd-price-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .cx-cd-price-name {
+      font-family: 'Haffer VF', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .cx-cd-price-badge {
+      font-family: 'Haffer Mono', ui-monospace, monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background-color: #E0A16C;
+      color: #18120C;
+    }
+    .cx-cd-price-amount {
+      font-family: 'Haffer VF', sans-serif;
+      font-size: clamp(2rem, 3vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin: 0.75rem 0 0.5rem;
+    }
+    .cx-cd-price-amount span {
+      font-size: 0.9rem;
+      font-weight: 400;
+      opacity: 0.7;
+    }
+    .cx-cd-price-desc {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: rgba(26, 26, 24, 0.75);
+      margin: 0;
+    }
+    .cx-cd-price-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.2rem;
+      border-radius: 999px;
+      background-color: #1A1A18;
+      color: #EFE9DC;
+      font-family: 'Haffer VF', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .cx-cd-price-cta:hover {
+      background-color: #E0A16C;
+      color: #18120C;
+    }
+    .cx-cd-price-card.is--featured .cx-cd-price-cta {
+      background-color: #EFE9DC;
+      color: #1A1A18;
+    }
+    .cx-cd-price-card.is--featured .cx-cd-price-cta:hover {
+      background-color: #E0A16C;
+      color: #18120C;
+    }
+
+    /* RESOURCE HERO */
+    .cx-cd-hero {
+      padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(2rem, 4vw, 3rem);
+    }
+    .cx-cd-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+    .cx-cd-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(26, 26, 24, 0.18);
+      font-family: 'Haffer Mono', ui-monospace, monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background-color: rgba(26, 26, 24, 0.04);
+    }
+    .cx-cd-pill.is--accent {
+      background-color: #B1B6A2;
+      border-color: #B1B6A2;
+      color: #1A1A18;
+    }
+    .cx-cd-title {
+      font-family: 'Haffer VF', sans-serif;
+      font-size: clamp(2.5rem, 5.5vw, 5rem);
+      font-weight: 600;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      margin: 0 0 1.25rem;
+    }
+    .cx-cd-tagline {
+      font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+      line-height: 1.4;
+      color: rgba(26, 26, 24, 0.82);
+      max-width: 58ch;
+      margin: 0 0 2rem;
+    }
+    .cx-cd-hero-media {
+      border-radius: 1.5rem;
+      overflow: hidden;
+      border: 1px solid rgba(26, 26, 24, 0.14);
+      background-color: #1A1A18;
+      aspect-ratio: 16 / 9;
+    }
+    .cx-cd-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cx-cd-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      padding: 1.25rem 1.5rem;
+      background-color: #F6F2E8;
+      border: 1px solid rgba(26, 26, 24, 0.12);
+      border-radius: 1rem;
+    }
+    .cx-cd-action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .cx-cd-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 999px;
+      font-family: 'Haffer VF', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      background-color: #1A1A18;
+      color: #EFE9DC;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .cx-cd-btn:hover {
+      background-color: #E0A16C;
+      color: #18120C;
+    }
+    .cx-cd-btn.is--outline {
+      background-color: transparent;
+      color: #1A1A18;
+      border: 1px solid rgba(26, 26, 24, 0.28);
+    }
+    .cx-cd-btn.is--outline:hover {
+      background-color: #1A1A18;
+      color: #EFE9DC;
+    }
+
+    /* SPECS */
+    .cx-cd-specs {
+      padding: 2rem 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .cx-cd-spec-card {
+      background-color: #F6F2E8;
+      border: 1px solid rgba(26, 26, 24, 0.12);
+      border-radius: 1rem;
+      padding: 1.25rem;
+    }
+    .cx-cd-spec-val {
+      font-family: 'Haffer VF', sans-serif;
+      font-size: clamp(1.5rem, 2.4vw, 2rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.3rem;
+    }
+    .cx-cd-spec-lbl {
+      font-family: 'Haffer Mono', ui-monospace, monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(26, 26, 24, 0.68);
+    }
+
+    /* CONTENT GRID */
+    .cx-cd-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: clamp(1.5rem, 3vw, 3rem);
+      padding: clamp(2rem, 4vw, 3.5rem) 0;
+      border-top: 1px solid rgba(26, 26, 24, 0.12);
+    }
+    .cx-cd-h2 {
+      font-family: 'Haffer VF', sans-serif;
+      font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.75rem;
+    }
+    .cx-cd-p {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: rgba(26, 26, 24, 0.84);
+      margin: 0 0 1.75rem;
+    }
+    .cx-cd-box {
+      background-color: #F6F2E8;
+      border: 1px solid rgba(26, 26, 24, 0.12);
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .cx-cd-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.75rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .cx-cd-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+      color: rgba(26, 26, 24, 0.85);
+    }
+    .cx-cd-list li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #E0A16C;
+      flex-shrink: 0;
+    }
+    .cx-cd-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    /* GALLERY */
+    .cx-cd-gallery {
+      padding: 1rem 0 clamp(2.5rem, 5vw, 4rem);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .cx-cd-gallery-item {
+      border-radius: 1.25rem;
+      overflow: hidden;
+      border: 1px solid rgba(26, 26, 24, 0.12);
+      aspect-ratio: 16 / 10;
+      background-color: #1A1A18;
+    }
+    .cx-cd-gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* BOTTOM NAV */
+    .cx-cd-bottom-nav {
+      padding: 2rem 0 clamp(3rem, 5vw, 4.5rem);
+      border-top: 1px solid rgba(26, 26, 24, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 991px) {
+      .cx-cd-pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      .cx-cd-specs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .cx-cd-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .cx-cd-specs,
+      .cx-cd-gallery {
+        grid-template-columns: 1fr;
+      }
+      .cx-cd-actions {
+        padding: 1rem;
+      }
+    }
+  </style>
+
+  <div class="cx-cd-wrap">
+    <!-- TOP RETURN TO COLLECTION BAR -->
+    <div class="cx-cd-topbar">
+      <a href="/collection/" class="cx-cd-back-btn">
+        <span aria-hidden="true">&#8592;</span>
+        <span>Return to Collection</span>
+      </a>
+      <div class="cx-cd-breadcrumb">Collection / {{ resource.index }} — {{ resource.title }}</div>
+    </div>
+
+    <!-- PRICING SECTION AT THE TOP -->
+    <section class="cx-cd-pricing" aria-label="Resource Membership Pricing">
+      <div class="cx-cd-pricing-head">
+        <div>
+          <span class="cx-cd-eyebrow">Membership &amp; Access</span>
+          <h2 class="cx-cd-pricing-title">Unlock {{ resource.title }} &amp; all CX Resources</h2>
+        </div>
+        <a href="/plans/" class="cx-cd-btn is--outline">Compare All Plans</a>
+      </div>
+      <div class="cx-cd-pricing-grid">
+        <div class="cx-cd-price-card">
+          <div>
+            <div class="cx-cd-price-top">
+              <h3 class="cx-cd-price-name">Solo</h3>
+              <span class="cx-cd-eyebrow" style="margin:0;">Individual</span>
+            </div>
+            <div class="cx-cd-price-amount">€20 <span>/ month</span></div>
+            <p class="cx-cd-price-desc">Full access to every code snippet, component, and resource in the CX Collection.</p>
+          </div>
+          <a href="/plans/" class="cx-cd-price-cta">Choose Solo Plan</a>
+        </div>
+        <div class="cx-cd-price-card is--featured">
+          <div>
+            <div class="cx-cd-price-top">
+              <h3 class="cx-cd-price-name">Studio</h3>
+              <span class="cx-cd-price-badge">Most Popular</span>
+            </div>
+            <div class="cx-cd-price-amount">€45 <span>/ month</span></div>
+            <p class="cx-cd-price-desc">Multi-seat team license with shared vault access, priority updates, and commercial usage.</p>
+          </div>
+          <a href="/plans/" class="cx-cd-price-cta">Choose Studio Plan</a>
+        </div>
+        <div class="cx-cd-price-card">
+          <div>
+            <div class="cx-cd-price-top">
+              <h3 class="cx-cd-price-name">Enterprise</h3>
+              <span class="cx-cd-eyebrow" style="margin:0;">Custom</span>
+            </div>
+            <div class="cx-cd-price-amount">Custom <span>/ team</span></div>
+            <p class="cx-cd-price-desc">Dedicated architecture support, custom motion systems, and organization-wide licensing.</p>
+          </div>
+          <a href="/plans/" class="cx-cd-price-cta">Explore Enterprise</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCE HERO -->
+    <section class="cx-cd-hero">
+      <div class="cx-cd-meta-row">
+        <span class="cx-cd-pill is--accent">{{ resource.category }}</span>
+        <span class="cx-cd-pill">{{ resource.tag }}</span>
+        <span class="cx-cd-pill">Updated {{ resource.date }}</span>
+      </div>
+      <h1 class="cx-cd-title">{{ resource.title }}</h1>
+      <p class="cx-cd-tagline">{{ resource.tagline }}</p>
+
+      <div class="cx-cd-hero-media">
+        <img src="{{ resource.image }}" alt="{{ resource.title }}" loading="eager" />
+      </div>
+
+      <div class="cx-cd-actions">
+        <div>
+          <span class="cx-cd-eyebrow" style="margin-bottom:0.2rem;">Summary</span>
+          <span style="font-size:0.95rem;color:rgba(26,26,24,0.8);">{{ resource.summary }}</span>
+        </div>
+        <div class="cx-cd-action-group">
+          <a href="/plans/" class="cx-cd-btn">Get Resource Access</a>
+          <a href="/collection/" class="cx-cd-btn is--outline">Return to Collection</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SPECS -->
+    <section class="cx-cd-specs" aria-label="Technical Specifications">
+      {% for spec in resource.specs %}
+      <div class="cx-cd-spec-card">
+        <div class="cx-cd-spec-val">{{ spec.value }}</div>
+        <div class="cx-cd-spec-lbl">{{ spec.label }}</div>
+      </div>
+      {% endfor %}
+    </section>
+
+    <!-- OVERVIEW & IMPLEMENTATION -->
+    <section class="cx-cd-grid">
+      <div>
+        <h2 class="cx-cd-h2">Overview</h2>
+        <p class="cx-cd-p">{{ resource.overview }}</p>
+        <h2 class="cx-cd-h2">Implementation Architecture</h2>
+        <p class="cx-cd-p" style="margin-bottom:0;">{{ resource.implementation }}</p>
+      </div>
+      <div>
+        <div class="cx-cd-box">
+          <span class="cx-cd-eyebrow">What's Included</span>
+          <ul class="cx-cd-list">
+            {% for item in resource.included %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="cx-cd-box" style="margin-bottom:0;">
+          <span class="cx-cd-eyebrow">Stack &amp; Dependencies</span>
+          <div class="cx-cd-tags">
+            {% for dep in resource.dependencies %}
+            <span class="cx-cd-pill">{{ dep }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="cx-cd-gallery" aria-label="Resource Previews">
+      {% for img in resource.gallery %}
+      <div class="cx-cd-gallery-item">
+        <img src="{{ img }}" alt="{{ resource.title }} preview {{ loop.index }}" loading="eager" />
+      </div>
+      {% endfor %}
+    </section>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="cx-cd-bottom-nav" aria-label="Collection Detail Navigation">
+      <a href="/collection/" class="cx-cd-back-btn">
+        <span aria-hidden="true">&#8592;</span>
+        <span>Return to Collection</span>
+      </a>
+      <a href="/collection/{{ resource.nextSlug }}/" class="cx-cd-btn">
+        <span>Next Resource: {{ resource.nextTitle }}</span>
+        <span aria-hidden="true">&#8594;</span>
+      </a>
+    </nav>
+  </div>
+
+  {% include "components/footer.njk" %}
+  <div data-modal-wrap="" aria-hidden="true" class="modal__group">
+    <div data-modal-bg="" class="modal__bg"></div>
+  </div>
+</main>

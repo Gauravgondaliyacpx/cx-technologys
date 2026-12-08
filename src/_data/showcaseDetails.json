@@ -1,0 +1,279 @@
+[
+  {
+    "index": 1,
+    "title": "CarterOgunsola",
+    "slug": "carterogunsola",
+    "category": "Interactive Portfolio",
+    "year": "2026",
+    "tagline": "Kinetic 3D dome gallery and precision micro-interactions engineered for a multidisciplinary creative director.",
+    "summary": "A tactile, physics-driven portfolio experience featuring an infinite 3D dome grid, momentum-based masonry dragging, and smooth odometer transitions.",
+    "challenge": "Showcase a large body of visual and motion work without sacrificing 60fps scroll performance or mobile responsiveness.",
+    "solution": "Built on a modular GSAP + Lenis architecture with lazy-loaded AVIF media, hardware-accelerated 3D transforms, and custom state-driven micro-interactions.",
+    "image": "/assets/images/cx-originals/showcase-carter.avif",
+    "gallery": [
+      "/assets/images/cx-originals/showcase-carter-g1.avif",
+      "/assets/images/cx-originals/showcase-carter-g2.avif"
+    ],
+    "metrics": [
+      { "label": "Lighthouse Performance", "value": "99 / 100" },
+      { "label": "Frame Rate", "value": "60 FPS" },
+      { "label": "Core Stack", "value": "GSAP · Lenis · WebGL" }
+    ],
+    "deliverables": [
+      "Infinite 3D Dome Grid",
+      "Draggable Masonry System",
+      "Custom Odometer Counters",
+      "Responsive Mobile Gestures"
+    ],
+    "authors": [
+      {
+        "img": "/assets/images/showcase-credits-img/carter-ogunsola-128x128.avif",
+        "name": "Carter Ogunsola",
+        "handle": "@carterogunsola",
+        "role": "Creative Director"
+      }
+    ],
+    "resources": [
+      { "slug": "infinite-dome-grid", "name": "Infinite Dome Grid" },
+      { "slug": "toggle-switch", "name": "Toggle Switch" },
+      { "slug": "infinite-draggable-grid-masonary", "name": "Infinite Draggable Grid Masonry" },
+      { "slug": "number-odometer", "name": "Number Odometer" }
+    ],
+    "nextSlug": "abatable",
+    "nextTitle": "Abatable"
+  },
+  {
+    "index": 2,
+    "title": "Abatable",
+    "slug": "abatable",
+    "category": "Enterprise Climate Platform",
+    "year": "2026",
+    "tagline": "High-clarity SaaS & data storytelling platform with directional mega-navigation and smooth scroll choreography.",
+    "summary": "An enterprise climate-intelligence web platform combining clean Swiss editorial typography, directional hover navigation, and custom adaptive video streaming.",
+    "challenge": "Present complex enterprise carbon-market analytics and editorial case studies in an intuitive, fast-loading interface.",
+    "solution": "Paired a structured mega-navigation system with staggered character buttons, global parallax layers, and lightweight HLS video playback.",
+    "image": "/assets/images/cx-originals/showcase-abatable.avif",
+    "gallery": [
+      "/assets/images/cx-originals/showcase-abatable-g1.avif",
+      "/assets/images/cx-originals/showcase-abatable-g2.avif"
+    ],
+    "metrics": [
+      { "label": "First Contentful Paint", "value": "0.6s" },
+      { "label": "Components Integrated", "value": "7 Modules" },
+      { "label": "Core Stack", "value": "GSAP · Lenis · HLS" }
+    ],
+    "deliverables": [
+      "Directional Mega Navigation",
+      "Global Parallax Architecture",
+      "Custom HLS Video Player",
+      "Editorial Testimonial Reveals"
+    ],
+    "authors": [
+      {
+        "img": "/assets/images/showcase-credits-img/ethan-suero-128x128.avif",
+        "name": "Abatable Studio",
+        "handle": "@abatablecreator",
+        "role": "Lead Engineering"
+      }
+    ],
+    "resources": [
+      { "slug": "mega-navigation-directional-hover", "name": "Mega Navigation Directional Hover" },
+      { "slug": "lenis-smooth-scroll-setup", "name": "Lenis Smooth Scroll Setup" },
+      { "slug": "global-parallax-setup", "name": "Global Parallax Setup" },
+      { "slug": "button-with-css-character-stagger", "name": "Button with CSS Character Stagger" },
+      { "slug": "line-reveal-testimonials", "name": "Line Reveal Testimonials" },
+      { "slug": "cursor-with-marquee-effect", "name": "Cursor with Marquee Effect" },
+      { "slug": "custom-bunny-hls-player-basic", "name": "Custom HLS Player" }
+    ],
+    "nextSlug": "garaje-inspiration-fest",
+    "nextTitle": "Garaje Inspiration Fest"
+  },
+  {
+    "index": 3,
+    "title": "Garaje Inspiration Fest",
+    "slug": "garaje-inspiration-fest",
+    "category": "Event & Creative Experience",
+    "year": "2026",
+    "tagline": "Playful 2D physics canvas, draggable interactive stickers, and kinetic CSS accordions for a design festival.",
+    "summary": "An interactive festival hub built around Matter.js 2D rigid-body physics, tactile draggable badges, and snappy schedule accordions.",
+    "challenge": "Create a memorable, interactive festival experience that feels playful on desktop while remaining crisp and accessible on mobile touchscreens.",
+    "solution": "Combined Matter.js falling object physics with GPU-composited draggable stickers and zero-layout-shift CSS grid accordions.",
+    "image": "/assets/images/cx-originals/showcase-garaje.avif",
+    "gallery": [
+      "/assets/images/cx-originals/showcase-garaje-g1.avif",
+      "/assets/images/cx-originals/showcase-garaje-g2.avif"
+    ],
+    "metrics": [
+      { "label": "Physics Simulation", "value": "Matter.js 2D" },
+      { "label": "Interaction Latency", "value": "< 16ms" },
+      { "label": "Core Stack", "value": "Matter.js · GSAP · CSS" }
+    ],
+    "deliverables": [
+      "2D Physics Hero Canvas",
+      "Draggable Sticker System",
+      "Animated Schedule Accordions",
+      "Responsive Touch Controls"
+    ],
+    "authors": [
+      {
+        "img": "/assets/images/showcase-credits-img/rigo-cruz-128x128.avif",
+        "name": "Garaje Studio",
+        "handle": "@garajeinspirationfestcreator",
+        "role": "Design & Motion"
+      },
+      {
+        "img": "/assets/images/showcase-credits-img/ahmed-al-kheerow-128x128.avif",
+        "name": "Oxel Urcelay",
+        "handle": "@oxelurcelay",
+        "role": "Creative Developer"
+      }
+    ],
+    "resources": [
+      { "slug": "falling-2d-objects-matterjs", "name": "Falling 2D Objects (Matter.js)" },
+      { "slug": "draggable-stickers", "name": "Draggable Stickers" },
+      { "slug": "accordion-css-animation", "name": "Accordion CSS Animation" }
+    ],
+    "nextSlug": "extrafazant",
+    "nextTitle": "Extrafazant"
+  },
+  {
+    "index": 4,
+    "title": "Extrafazant",
+    "slug": "extrafazant",
+    "category": "Digital Agency Flagship",
+    "year": "2026",
+    "tagline": "Full-featured creative agency flagship combining variable typography, SVG page transitions, and 14 CX Vault modules.",
+    "summary": "A richly choreographed digital agency platform utilizing variable font-weight hover physics, SVG draw transitions, and scroll-reactive marquees.",
+    "challenge": "Unify 14 distinct interactive animations and video previews into a cohesive, fluid single-page-like browsing experience.",
+    "solution": "Engineered with the CX Scaling System, Barba.js SVG-draw page transitions, momentum hover cards, and masked text reveals.",
+    "image": "/assets/images/cx-originals/showcase-extrafazant.avif",
+    "gallery": [
+      "/assets/images/cx-originals/showcase-extrafazant-g1.avif",
+      "/assets/images/cx-originals/showcase-extrafazant-g2.avif"
+    ],
+    "metrics": [
+      { "label": "Vault Modules", "value": "14 Systems" },
+      { "label": "Transition Speed", "value": "450ms" },
+      { "label": "Core Stack", "value": "GSAP · Variable Fonts · SVG" }
+    ],
+    "deliverables": [
+      "Variable Font Weight Hover",
+      "Draw SVG Page Transitions",
+      "Dynamic Custom Text Cursor",
+      "Sticky Steps Storytelling"
+    ],
+    "authors": [
+      {
+        "img": "/assets/images/showcase-credits-img/dylan-brouwer-128x128.avif",
+        "name": "Extrafazant Studio",
+        "handle": "@extrafazantcreator",
+        "role": "Art Direction & Dev"
+      }
+    ],
+    "resources": [
+      { "slug": "variable-font-weight-hover", "name": "Variable Font Weight Hover" },
+      { "slug": "cx-scaling-system", "name": "CX Scaling System" },
+      { "slug": "draw-svg-page-transition", "name": "Draw SVG Page Transition" },
+      { "slug": "momentum-based-hover", "name": "Momentum Based Hover" },
+      { "slug": "masked-text-reveal", "name": "Masked Text Reveal" },
+      { "slug": "sticky-steps-basic", "name": "Sticky Steps Basic" }
+    ],
+    "nextSlug": "wiemer",
+    "nextTitle": "Wiemer"
+  },
+  {
+    "index": 5,
+    "title": "Wiemer",
+    "slug": "wiemer",
+    "category": "Product & Interactive Commerce",
+    "year": "2026",
+    "tagline": "Interactive product hotspot modals, glowing dot matrices, and directional marquees built for precision hardware.",
+    "summary": "A modern product showcase featuring interactive hotspot annotations, bouncy content tabs, and real-time client-side form validation.",
+    "challenge": "Allow visitors to inspect detailed product engineering specs directly on interactive visuals without cluttering the layout.",
+    "solution": "Implemented a custom hotspot modal system paired with an interactive glowing dots grid and smooth directional draggable marquees.",
+    "image": "/assets/images/cx-originals/showcase-wiemer.avif",
+    "gallery": [
+      "/assets/images/cx-originals/showcase-wiemer-g1.avif",
+      "/assets/images/cx-originals/showcase-wiemer-g2.avif"
+    ],
+    "metrics": [
+      { "label": "Interactive Hotspots", "value": "6 Zones" },
+      { "label": "Accessibility", "value": "WCAG AA" },
+      { "label": "Core Stack", "value": "GSAP · Canvas · Validation" }
+    ],
+    "deliverables": [
+      "Product Hotspot Modal",
+      "Glowing Interactive Dots Grid",
+      "Bouncy Content Tabs",
+      "Advanced Form Validation"
+    ],
+    "authors": [
+      {
+        "img": "/assets/images/showcase-credits-img/jakob-wiemer-128x128.avif",
+        "name": "Jakob Wiemer",
+        "handle": "@wiemercreator",
+        "role": "Product Designer"
+      },
+      {
+        "img": "/assets/images/showcase-credits-img/ahoia-128x128.avif",
+        "name": "Samuel Siebler",
+        "handle": "@samuelsiebler",
+        "role": "Frontend Engineer"
+      }
+    ],
+    "resources": [
+      { "slug": "draggable-marquee-directional", "name": "Draggable Marquee Directional" },
+      { "slug": "glowing-interactive-dots-grid", "name": "Glowing Interactive Dots Grid" },
+      { "slug": "live-form-validation-advanced", "name": "Live Form Validation" },
+      { "slug": "product-hotspot-modal", "name": "Product Hotspot Modal" },
+      { "slug": "bouncy-content-tabs", "name": "Bouncy Content Tabs" },
+      { "slug": "logo-reveal-loader", "name": "Logo Reveal Loader" }
+    ],
+    "nextSlug": "uniserve",
+    "nextTitle": "Uniserve"
+  },
+  {
+    "index": 6,
+    "title": "Uniserve",
+    "slug": "uniserve",
+    "category": "Enterprise Logistics & AI",
+    "year": "2026",
+    "tagline": "Editorial enterprise storytelling with scroll-linked text highlights, parallax depth, and seamless Lenis motion.",
+    "summary": "A high-trust corporate and logistics platform utilizing scroll-triggered text highlighting, line-reveal testimonials, and clean parallax sections.",
+    "challenge": "Transform dense enterprise service offerings into an engaging, scannable narrative for executive decision-makers.",
+    "solution": "Structured around progressive scroll-highlight typography, modular CSS accordions, and calibrated parallax depth.",
+    "image": "/assets/images/cx-originals/showcase-uniserve.avif",
+    "gallery": [
+      "/assets/images/cx-originals/showcase-uniserve-g1.avif",
+      "/assets/images/cx-originals/showcase-uniserve-g2.avif"
+    ],
+    "metrics": [
+      { "label": "Page Weight", "value": "< 420 KB" },
+      { "label": "Core Web Vitals", "value": "All Green" },
+      { "label": "Core Stack", "value": "Lenis · ScrollTrigger · CSS" }
+    ],
+    "deliverables": [
+      "Scroll-Linked Text Highlight",
+      "Line Reveal Testimonials",
+      "Global Parallax Setup",
+      "Enterprise Service Accordions"
+    ],
+    "authors": [
+      {
+        "img": "/assets/images/showcase-credits-img/ethan-suero-128x128.avif",
+        "name": "Uniserve Digital",
+        "handle": "@uniservecreator",
+        "role": "Platform Engineering"
+      }
+    ],
+    "resources": [
+      { "slug": "lenis-smooth-scroll-setup", "name": "Lenis Smooth Scroll Setup" },
+      { "slug": "accordion-css-animation", "name": "Accordion CSS Animation" },
+      { "slug": "global-parallax-setup", "name": "Global Parallax Setup" },
+      { "slug": "line-reveal-testimonials", "name": "Line Reveal Testimonials" },
+      { "slug": "highlight-text-on-scroll", "name": "Highlight Text on Scroll" }
+    ],
+    "nextSlug": "carterogunsola",
+    "nextTitle": "CarterOgunsola"
+  }
+]

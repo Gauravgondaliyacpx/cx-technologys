@@ -1,0 +1,107 @@
+---
+layout: layouts/base.njk
+title: "Login - CX Technology"
+description: "Log in to your CX Technology account."
+permalink: /login/
+---
+
+<main data-barba-namespace="login" data-barba="container" data-page-theme="dark" class="main cx-login-main">
+  <div data-wf--under-nav-bar--variant="lightning" class="under-nav-bar">
+    <div class="under-nav-bar__inner"></div>
+  </div>
+
+  <section class="cx-login-section login-hero" aria-labelledby="login-heading">
+    <div class="container is--m is--md-m">
+      <div class="cx-login-content login-hero__content">
+        <div data-wf--padding-hero--variant="nav-medium" class="padding-hero"></div>
+        <div class="login-hero__line"></div>
+
+        <div class="cx-login-heading-row">
+          <h1 id="login-heading" data-load-heading="" class="cx-login-heading h-ml">Login</h1>
+        </div>
+
+        <div class="cx-login-card-row">
+          <div class="cx-login-marquee login-hero__marquee">
+            <div data-svg-theme="" data-radial-marquee="" class="radial-marquee">
+              <img src="/assets/images/svg/radial-marquee-circle-deco.svg" alt="" fetchpriority="high" class="svg-img is--radial-marquee" />
+              <div class="radial-marquee__before"></div>
+              <div class="radial-marquee__half-circle">
+                <div class="radial-marquee__circle">
+                  <div data-radial-marquee-accelerate="" class="cx-login-grid radial-marquee__collection w-dyn-list">
+                    <div data-radial-marquee-rotate="" role="list" class="cx-login-grid radial-marquee__list w-dyn-items">
+                      {% set loginCards = [
+                        ["login-card-01.avif", "Member Workspace"],
+                        ["login-card-02.avif", "API & Webhook Keys"],
+                        ["login-card-03.avif", "Team Collaborators"],
+                        ["login-card-04.avif", "GSAP Motion Recipes"],
+                        ["login-card-05.avif", "Barba.js Transitions"],
+                        ["login-card-06.avif", "AI Model Connectors"],
+                        ["login-card-07.avif", "Design System Tokens"],
+                        ["login-card-08.avif", "Interactive Charts"],
+                        ["login-card-09.avif", "Priority Support"]
+                      ] %}
+                      {% for image, label in loginCards %}
+                      <div role="listitem" class="radial-marquee__item w-dyn-item">
+                        <div class="cx-login-card-tile radial-marquee__card">
+                          <div class="cx-login-card-tile radial-marquee__card-inner">
+                            <div class="cx-login-card-tile radial-marquee__card-visual">
+                              <div class="resource-visual__before"></div>
+                              <img src="/assets/images/cx-originals/{{ image }}" alt="{{ label }}" loading="lazy" decoding="async" class="cx-login-card-tile resource-card__img" />
+                            </div>
+                            <div class="cx-login-card-tile radial-marquee__card-info">
+                              <p class="cx-login-card-tile radial-marquee__card-p">{{ label }}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      {% endfor %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cx-login-card login-hero__tile is--login">
+            <div class="cx-login-card-top">
+              <img src="/assets/images/cx-icon.svg" alt="CX Technology" class="cx-login-logo" />
+              <span class="cx-login-card-label eyebrow">Member account</span>
+            </div>
+
+            <form class="cx-login-form" action="/product/vault/" method="get">
+              <div class="cx-login-field">
+                <label for="login-email">Email address</label>
+                <input id="login-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+              </div>
+
+              <div class="cx-login-field">
+                <div class="cx-login-label-row">
+                  <label for="login-password">Password</label>
+                  <a href="mailto:{{ site.email }}?subject=Password%20reset%20request" data-underline-link="alt">Forgot password?</a>
+                </div>
+                <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" minlength="8" required />
+              </div>
+
+              <button type="submit" data-button-rotate="" data-button-rotate-hover="" data-shape="round" class="cx-login-submit button">
+                <div data-wf--button-theme--variant="electric" class="button-bg"></div>
+                <div class="button-label__wrap">
+                  <div class="button-label"><span>Login</span></div>
+                  <div aria-hidden="true" class="button-label"><span>Login</span></div>
+                </div>
+              </button>
+            </form>
+
+            <p class="cx-login-register p-m">
+              New to CX Technology?
+              <a href="/plans/" data-underline-link="alt">View plans</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% include "components/footer.njk" %}
+  <div data-modal-wrap="" aria-hidden="true" class="modal__group">
+    <div data-modal-bg="" class="modal__bg"></div>
+  </div>
+</main>

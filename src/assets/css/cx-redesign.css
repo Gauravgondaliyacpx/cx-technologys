@@ -1,0 +1,206 @@
+/* ==========================================================================
+   CX Technology — Layout, Motion & Responsive Polish Layer
+   Preserves 100% of the original CX Technology color palette:
+   #EFE9DC (Golden Straw), #B1B6A2 (Saybrook Sage), #E0A16C (Soft Pumpkin), #1A1A18 (Dark)
+   ========================================================================== */
+
+:root {
+  --cx-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --cx-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --cx-border-light: rgba(26, 26, 24, 0.1);
+  --cx-border-dark: rgba(239, 233, 220, 0.12);
+  --cx-shadow-card: 0 12px 32px -12px rgba(26, 26, 24, 0.14), 0 2px 6px rgba(26, 26, 24, 0.05);
+  --cx-shadow-card-hover: 0 24px 48px -14px rgba(26, 26, 24, 0.24), 0 4px 12px rgba(224, 161, 108, 0.14);
+  --cx-shadow-dark-card: 0 18px 40px -14px rgba(0, 0, 0, 0.55);
+}
+
+/* Smooth font rendering & selection */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-soft-pumpkin);
+  color: var(--color-text-on-pumpkin);
+}
+
+/* Glassmorphic Floating Navbar */
+.nav-bar__bg {
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+.nav-bar__outline {
+  border-color: var(--cx-border-light);
+  transition: border-color 0.35s var(--cx-ease-out-expo);
+}
+
+[data-nav-theme="dark"] .nav-bar__outline {
+  border-color: var(--cx-border-dark);
+}
+
+.nav-bar__big-a,
+.nav-bar__small-a {
+  transition: color 0.25s var(--cx-ease-spring), transform 0.25s var(--cx-ease-spring);
+}
+
+.nav-bar__big-a:hover {
+  transform: translateX(4px);
+}
+
+/* Hero Highlight Pills using original Soft Pumpkin & Saybrook Sage */
+.home-hero__description-highlight {
+  border-radius: 0.35em;
+  padding: 0.04em 0.36em;
+  background-color: rgba(224, 161, 108, 0.18);
+  border: 1px solid rgba(224, 161, 108, 0.38);
+  transition: background-color 0.3s ease, transform 0.3s var(--cx-ease-spring);
+}
+
+.home-hero__description-highlight.is--round {
+  border-radius: 999px;
+  background-color: rgba(177, 182, 162, 0.22);
+  border-color: rgba(177, 182, 162, 0.45);
+}
+
+/* Tactile Radial Marquee & Resource Cards */
+.radial-marquee__card,
+.resource-card,
+.showcase-card,
+.showcase-featured__card,
+.product-card,
+.pricing-card {
+  transition: transform 0.45s var(--cx-ease-spring), box-shadow 0.45s var(--cx-ease-spring), border-color 0.35s ease;
+  will-change: transform;
+}
+
+.resource-card {
+  border: 1px solid var(--cx-border-light);
+  border-radius: 1.15em;
+  box-shadow: var(--cx-shadow-card);
+  overflow: hidden;
+}
+
+[data-theme-section="dark"] .resource-card,
+[data-page-theme="dark"] .resource-card {
+  border-color: var(--cx-border-dark);
+  box-shadow: var(--cx-shadow-dark-card);
+}
+
+.resource-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--cx-shadow-card-hover);
+  border-color: rgba(224, 161, 108, 0.45);
+}
+
+/* Showcase Cards */
+.showcase-featured__card,
+.showcase-card {
+  border-radius: 1.25em;
+  border: 1px solid var(--cx-border-light);
+  box-shadow: var(--cx-shadow-card);
+  overflow: hidden;
+}
+
+.showcase-featured__card:hover,
+.showcase-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--cx-shadow-card-hover);
+}
+
+/* Media Aspect Ratio & Responsive Safety */
+.resource-visual,
+.radial-marquee__card-visual,
+.nav-banner__ptc-preview,
+.showcase-card__visual,
+.product-card__visual {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+
+.cover-image,
+.cover-video,
+.resource-card__img,
+.resource-card__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+video[data-video-lazy] {
+  transition: opacity 0.4s ease;
+}
+
+/* Pricing Cards Elevation */
+.pricing-card {
+  border-radius: 1.35em;
+  border: 1px solid var(--cx-border-light);
+  box-shadow: var(--cx-shadow-card);
+}
+
+.pricing-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Buttons Tactile Polish */
+.button {
+  transition: transform 0.25s var(--cx-ease-spring), box-shadow 0.25s ease;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+/* Login Card Polish */
+.cx-login-card {
+  border-radius: 1.5rem;
+  border: 1px solid var(--cx-border-dark);
+  box-shadow: var(--cx-shadow-dark-card);
+  backdrop-filter: blur(12px);
+}
+
+.cx-login-field input {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cx-login-field input:focus {
+  outline: none;
+  border-color: var(--color-soft-pumpkin);
+  box-shadow: 0 0 0 3px rgba(224, 161, 108, 0.22);
+}
+
+.form-input {
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.form-input:focus {
+  border-color: var(--color-soft-pumpkin);
+}
+
+/* Make social icons display-only (non-clickable) */
+.nav-bar__socials .square-button,
+.footer-top__button-col .square-button,
+.square-button[aria-label="community"],
+.square-button[aria-label="vault"],
+.square-button[aria-label="showcase"] {
+  pointer-events: none !important;
+  cursor: default !important;
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .radial-marquee__card,
+  .resource-card,
+  .showcase-card,
+  .showcase-featured__card,
+  .product-card,
+  .pricing-card,
+  .button {
+    transition: none !important;
+    transform: none !important;
+  }
+}

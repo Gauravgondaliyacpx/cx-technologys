@@ -1,0 +1,221 @@
+---
+layout: layouts/base.njk
+title: "CX Technology SVG Icon Library"
+description: "Scalable SVG icons for websites, software, Webflow, and design tools."
+permalink: /product/icons/
+---
+
+<main data-barba-namespace="icons" data-barba="container" data-page-theme="dark" class="main cx-icons-main">
+  <div data-wf--under-nav-bar--variant="lightning" class="under-nav-bar">
+    <div class="under-nav-bar__inner">
+      <div class="nav-product-info">
+        <div class="nav-product-info__start">
+          <div data-shape="" data-theme="" class="tag">
+            <div data-wf--button-theme--variant="neutral-600" class="cx-icons-button button-bg"></div><span class="eyebrow is--relative">Product</span>
+          </div>
+          <div data-shape="round" data-theme="" class="tag">
+            <div data-wf--button-theme--variant="neutral-200" class="cx-icons-button button-bg"></div><span class="eyebrow is--relative">Icons</span>
+          </div>
+        </div>
+        <div class="nav-product-info__end">
+          <a href="/plans/" class="cx-icons-link tag__link w-inline-block">
+            <div data-shape="" class="tag is--check">
+              <div class="tag-bg"></div><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 10 8" fill="none" class="tag__check-svg"><path d="M0.75 4L3.5 6.75L9.25 1" stroke="currentColor" stroke-linecap="square"></path></svg><span class="eyebrow tag-label">Included in membership</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sections-dark">
+    <section data-theme-section="dark" data-wf--default-hero--variant="gap-50" class="cx-icons-hero default-hero">
+      <div data-wf--padding-hero--variant="nav-large" class="padding-hero"></div>
+      <div class="container is--m">
+        <div class="default-hero__content">
+          <div class="default-hero__title-row">
+            <div data-wf--default-hero-title--variant="xxl" class="default-hero__title">
+              <h1 data-load-heading="" class="h-xxl" >Icon Library</h1>
+            </div>
+          </div>
+          <div class="default-hero__subtitle-row">
+            <div class="default-hero__subtitle">
+              <h2 class="h-s">Scalable SVG icons to copy or download</h2>
+            </div>
+            <div data-wf--default-hero-scribble--variant="electric" class="default-hero__scribble">
+              <span class="scribble">Designed to fit your workflow</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 26 26" fill="none" class="scribble-arrow is--default-hero"><path d="M26 0.678L24.951 0.504 24.633 0C24.775 1.634 22.216 2.396 21.624 3.948 21.446 4.417 21.997 4.496 22.164 4.349 22.205 4.313 22.364 3.741 22.701 3.390 22.992 3.091 24.299 1.642 24.630 1.903 24.205 6.130 23.192 10.005 21.019 13.683 16.596 21.180 8.595 25.289 0 25.981 12.695 26.514 23.701 15.911 24.910 3.537 25.627 3.823 24.860 6.140 26 5.985V0.680Z" fill="currentColor"></path></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-theme-section="dark" class="icon-wave">
+      <div class="icon-wave__bg"></div>
+      <div class="container u--rel">
+        <div class="icon-wave__list">
+          {% set icons = ["Basket","Code","Zap","Figma","Folder","Awwwards","CX","Arrow","Cloud","Instagram","Images","Check","Camera"] %}
+          {% for name in icons %}
+          <div class="icon-wave__item">
+            <div class="icon-wave__card">
+              <div class="icon-wave__item-holder">
+                <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24" fill="none">
+                  {% if loop.index == 1 %}<path d="M3 9l2 10h14l2-10H3ZM6 9l3-5M18 9l-3-5" stroke="currentColor"/>{% elif loop.index == 2 %}<path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14" stroke="currentColor"/>{% elif loop.index == 3 %}<path d="M13 3 4 14h8l-1 7 9-11h-8l1-7Z" stroke="currentColor"/>{% elif loop.index == 10 %}<rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor"/><circle cx="12" cy="12" r="4" stroke="currentColor"/>{% elif loop.index == 12 %}<circle cx="12" cy="12" r="9" stroke="currentColor"/><path d="m8 12 3 3 5-6" stroke="currentColor"/>{% else %}<path d="M4 8h16v11H4V8Zm4-3h8l2 3H6l2-3Z" stroke="currentColor"/>{% endif %}
+                </svg>
+              </div>
+              <span class="p-m">{{ name }}</span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section data-theme-section="dark" class="icon-overview">
+      <div class="icon-overview__bg"><div class="icon-overview__bg-vertical"></div><div class="icon-overview__bg-horizontal"></div></div>
+      <div class="container is--m u--rel is--md-m">
+        <div class="icon-overview__intro">
+          <h2 class="h-m is--long">CX Technology members benefit from instant access to more than 200 icons across 4 key collections.</h2>
+        </div>
+      </div>
+      <div class="container is--m u--rel">
+        <div class="icon-overview__container">
+          <div data-wf--icon-overview-card--variant="purple" class="icon-overview__card">
+            <h3 class="h-s">Social Icons</h3>
+            <div class="icon-overview__card-grid"><div class="icon-overview__card-media"><img src="/assets/images/website/bandwidth/product-card-icons.avif" alt="Social Icons" loading="lazy" class="icon-overview__card-media-img" /></div><div class="icon-overview__card-overlay"></div></div>
+            <div data-shape="round" data-theme="" class="tag"><div data-wf--button-theme--variant="neutral-800" class="button-bg"></div><span class="eyebrow is--relative">+50 more</span></div>
+          </div>
+          <div data-wf--icon-overview-card--variant="purple" class="icon-overview__card">
+            <h3 class="h-s">Interface Essentials</h3>
+            <div class="icon-overview__card-grid"><div class="icon-overview__card-media"><img src="/assets/images/website/bandwidth/icons-interface-essentials.avif" alt="Interface Essentials" loading="lazy" class="icon-overview__card-media-img" /></div><div class="icon-overview__card-overlay"></div></div>
+            <div data-shape="round" data-theme="" class="tag"><div data-wf--button-theme--variant="neutral-800" class="button-bg"></div><span class="eyebrow is--relative">+96 more</span></div>
+          </div>
+          <div data-wf--icon-overview-card--variant="light" class="icon-overview__card">
+            <h3 class="h-s">Payment Badges</h3>
+            <div class="icon-overview__card-grid"><div class="icon-overview__card-media"><img src="/assets/images/website/bandwidth/icons-payment-badges.avif" alt="Payment Badges" loading="lazy" class="icon-overview__card-media-img" /></div><div class="icon-overview__card-overlay"></div></div>
+            <div data-shape="round" data-theme="" class="tag"><div data-wf--button-theme--variant="neutral-800" class="button-bg"></div><span class="eyebrow is--relative">+25 more</span></div>
+          </div>
+          <div data-wf--icon-overview-card--variant="light" class="icon-overview__card">
+            <h3 class="h-s">Country Flags</h3>
+            <div class="icon-overview__card-grid"><div class="icon-overview__card-media"><img src="/assets/images/website/bandwidth/icons-country-flags.avif" alt="Country Flags" loading="lazy" class="icon-overview__card-media-img" /></div><div class="icon-overview__card-overlay"></div></div>
+            <div data-shape="round" data-theme="" class="tag"><div data-wf--button-theme--variant="neutral-800" class="button-bg"></div><span class="eyebrow is--relative">Coming soon</span></div>
+          </div>
+        </div>
+        <div class="icon-overview__cta">
+          <a href="/plans/" data-button-rotate-hover="" data-button-rotate="" data-shape="" class="button w-inline-block"><div data-wf--button-theme--variant="electric" class="button-bg"></div><div class="button-label__wrap"><div class="button-label"><span>Become a member</span></div><div aria-hidden="true" class="button-label"><span>Become a member</span></div></div></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section data-theme-section="light" class="icon-process">
+    <div class="container">
+      <div class="icon-process__title-row"><h2 class="h-l h-xl">Flexible process to fit your workflow</h2></div>
+      <div class="shapes-section__row-copy">
+        <div class="shapes-section__col">
+          <div class="icons-methods__card">
+            <div class="icons-methods__tags"><div class="button-row"><div data-shape="round" class="tag"><div data-wf--button-theme--variant="neutral-800" class="button-bg"></div><span class="eyebrow is--relative">Code</span></div><div data-shape="" class="tag"><div data-wf--button-theme--variant="neutral-800" class="button-bg"></div><span class="eyebrow is--relative">Webflow</span></div><div data-shape="round" class="tag"><div data-wf--button-theme--variant="neutral-800" class="button-bg"></div><span class="eyebrow is--relative">SVG</span></div></div></div>
+            <h3 class="h-m">3 Easy Methods</h3>
+            <div class="icons-methods__inner">
+              <div class="icons-methods__controls"><div class="icons-methods__control is--main"><span class="p-m u--fw-460">Copy</span></div><div class="icons-methods__control"><span class="p-m">↗</span></div><div class="icons-methods__control"><span class="p-m">↓</span></div></div>
+              <div class="icons-methods__wrap">
+                {% for i in range(1, 9) %}<div class="icons-methods__item cx-icon-method-{{ i }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><path d="M4 8h16v11H4V8Zm4-3h8l2 3H6l2-3Z" stroke="currentColor" stroke-width="1.5"/></svg></div>{% endfor %}
+              </div>
+            </div>
+            <div class="icons-methods__p"><p class="p-m">Each icon can be embedded by copying code, downloading SVG, or importing it into Webflow.</p></div>
+          </div>
+        </div>
+        <div class="shapes-section__col is--last">
+          <div class="cx-icons-import-card">
+            <div class="cx-icons-import-app">
+              <div class="cx-icons-import-app-top"><img src="/assets/images/cx-icon.svg" alt="" /><strong>CX SVG Import</strong><span>×</span></div>
+              <div class="cx-icons-import-app-body"><span>Click below to paste your &lt;svg&gt;</span><span class="cx-icons-muted">or drop your .svg file below</span><div class="cx-icons-drop"><img src="/assets/images/cx-icon.svg" alt="" /></div><small>Fills use currentColor</small><small>Strokes use currentColor</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" data-theme-section="light" class="faq">
+    <div class="container is--s is--md-m">
+      <div class="faq__title">
+        <h2 class="h-ml">Got questions?<br/>We’ve got answers.</h2>
+        <div class="faq__title-scribble"><p class="scribble">We even answered<br/>without ChatGPT ;)</p></div>
+        <div class="button-row__wrap"><div role="list" class="button-row"><div role="listitem" class="button__wrap"><button data-button-rotate="" data-faq-toggle="Icons" data-toggle-status="active" class="button"><div data-wf--button-theme--variant="neutral-300" class="button-bg"></div><div class="button-label__wrap"><div class="button-label"><span>Icons</span></div><div aria-hidden="true" class="button-label"><span>Icons</span></div></div></button></div><div role="listitem" class="button__wrap"><button data-button-rotate="" data-faq-toggle="General" data-toggle-status="not-active" class="button"><div data-wf--button-theme--variant="neutral-300" class="button-bg"></div><div class="button-label__wrap"><div class="button-label"><span>General</span></div><div aria-hidden="true" class="button-label"><span>General</span></div></div></button></div><div role="listitem" class="button__wrap"><button data-button-rotate="" data-faq-toggle="Account" data-toggle-status="not-active" class="button"><div data-wf--button-theme--variant="neutral-300" class="button-bg"></div><div class="button-label__wrap"><div class="button-label"><span>Account</span></div><div aria-hidden="true" class="button-label"><span>Account</span></div></div></button></div></div></div>
+      </div>
+      <div class="faq__wrap">
+        <div data-collection-status="active" data-faq-collection="Icons" class="faq__collection w-dyn-list">
+          <div data-accordion-css-init="" data-accordion-close-siblings="true" role="list" class="faq__list w-dyn-items">
+            {% set faqs = ["Is the icon library included in my membership?","Can I use CX Technology icons in client projects?","What is the difference between copying code, downloading SVG or importing?","Can I still use icons after cancelling?","Can I use the icons in Figma or other design tools?","Do I need to give credit?"] %}
+            {% for question in faqs %}
+            <div data-accordion-status="not-active" role="listitem" class="faq__item w-dyn-item">
+              <div data-accordion-toggle="" class="faq__item-top"><h3 class="p-l u--fw-medium">{{ question }}</h3><div class="faq__item-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 13 13" fill="none" class="svg"><path d="M5.96149 12.0996V6.99217H0.839844V5.20705H5.96149V0.0996094H7.74294V5.20705H12.8398V6.99217H7.74294V12.0996H5.96149Z" fill="currentColor"></path></svg></div></div>
+              <div class="faq__item-bottom"><div class="faq__item-bottom-wrap"><div class="faq__item-bottom-content"><div class="rich-text w-richtext"><p>{% if loop.index == 1 %}Yes. CX Technology members get full access to the icon library.{% elif loop.index == 2 %}Yes. You can use the icons in personal and client projects; standalone redistribution or resale is not permitted.{% elif loop.index == 3 %}Copy paste markup for code, download a standalone SVG file, or import it into Webflow.{% elif loop.index == 4 %}Yes. Icons already implemented in projects remain yours to use.{% elif loop.index == 5 %}Yes. SVG icons are fully editable in Figma and other vector design tools.{% else %}No credit is required.{% endif %}</p></div></div></div></div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div data-collection-status="not-active" data-faq-collection="General" class="faq__collection w-dyn-list">
+          <div data-accordion-css-init="" data-accordion-close-siblings="true" role="list" class="faq__list w-dyn-items">
+            <div data-accordion-status="not-active" role="listitem" class="faq__item w-dyn-item">
+              <div data-accordion-toggle="" class="faq__item-top"><h3 class="p-l u--fw-medium">Who is CX Technology made for?</h3><div class="faq__item-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 13 13" fill="none" class="svg"><path d="M5.96149 12.0996V6.99217H0.839844V5.20705H5.96149V0.0996094H7.74294V5.20705H12.8398V6.99217H7.74294V12.0996H5.96149Z" fill="currentColor"></path></svg></div></div>
+              <div class="faq__item-bottom"><div class="faq__item-bottom-wrap"><div class="faq__item-bottom-content"><div class="rich-text w-richtext"><p>CX Technology is made for designers and developers who care about detail, the ones who love smooth interactions, creative layouts, and sites that stand out.</p><p>It’s built for creative web developers who want to enhance their skills, streamline their workflow, and create award-worthy projects. Whether you’re freelancing, part of an agency, or working on personal projects, CX Technology has something for you.</p></div></div></div></div>
+            </div>
+            <div data-accordion-status="not-active" role="listitem" class="faq__item w-dyn-item">
+              <div data-accordion-toggle="" class="faq__item-top"><h3 class="p-l u--fw-medium">Are you Webflow exclusive, or do you give the HTML/CSS as well?</h3><div class="faq__item-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 13 13" fill="none" class="svg"><path d="M5.96149 12.0996V6.99217H0.839844V5.20705H5.96149V0.0996094H7.74294V5.20705H12.8398V6.99217H7.74294V12.0996H5.96149Z" fill="currentColor"></path></svg></div></div>
+              <div class="faq__item-bottom"><div class="faq__item-bottom-wrap"><div class="faq__item-bottom-content"><div class="rich-text w-richtext"><p>We’re not Webflow exclusive. Every resource in CX Technology comes with full HTML/CSS &amp; JS documentation, so you can easily adapt it to your workflow. CX Technology is built for creative developers, whether you use Webflow, write code from scratch, or work somewhere in between.</p></div></div></div></div>
+            </div>
+            <div data-accordion-status="not-active" role="listitem" class="faq__item w-dyn-item">
+              <div data-accordion-toggle="" class="faq__item-top"><h3 class="p-l u--fw-medium">Who is behind CX Technology?</h3><div class="faq__item-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 13 13" fill="none" class="svg"><path d="M5.96149 12.0996V6.99217H0.839844V5.20705H5.96149V0.0996094H7.74294V5.20705H12.8398V6.99217H7.74294V12.0996H5.96149Z" fill="currentColor"></path></svg></div></div>
+              <div class="faq__item-bottom"><div class="faq__item-bottom-wrap"><div class="faq__item-bottom-content"><div class="rich-text w-richtext"><p>CX Technology is an innovative tech company based in Rajkot, Gujarat.</p><p>We specialize in full-cycle Website Development, custom Enterprise Software Development, and state-of-the-art AI / ML engineering. For questions, custom solutions, or partnerships, contact us directly at <a href="mailto:{{ site.email }}">cx@gmail.com</a>.</p></div></div></div></div>
+            </div>
+            <div data-accordion-status="not-active" role="listitem" class="faq__item w-dyn-item">
+              <div data-accordion-toggle="" class="faq__item-top"><h3 class="p-l u--fw-medium">How often do you add new content?</h3><div class="faq__item-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 13 13" fill="none" class="svg"><path d="M5.96149 12.0996V6.99217H0.839844V5.20705H5.96149V0.0996094H7.74294V5.20705H12.8398V6.99217H7.74294V12.0996H5.96149Z" fill="currentColor"></path></svg></div></div>
+              <div class="faq__item-bottom"><div class="faq__item-bottom-wrap"><div class="faq__item-bottom-content"><div class="rich-text w-richtext"><p>We update CX Technology very regularly. You can always check our <a href="/collection/">Collection page</a> to see everything we’ve added recently. New components, resources, and improvements are rolled out consistently to keep things fresh.</p></div></div></div></div>
+            </div>
+            <div data-accordion-status="not-active" role="listitem" class="faq__item w-dyn-item">
+              <div data-accordion-toggle="" class="faq__item-top"><h3 class="p-l u--fw-medium">Can I suggest a resource for CX Technology to create?</h3><div class="faq__item-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 13 13" fill="none" class="svg"><path d="M5.96149 12.0996V6.99217H0.839844V5.20705H5.96149V0.0996094H7.74294V5.20705H12.8398V6.99217H7.74294V12.0996H5.96149Z" fill="currentColor"></path></svg></div></div>
+              <div class="faq__item-bottom"><div class="faq__item-bottom-wrap"><div class="faq__item-bottom-content"><div class="rich-text w-richtext"><p>Absolutely. We love hearing ideas from our community! That’s why we highly recommend joining our <a href="/product/community/">Slack Community</a>. It’s a global space for designers and creative developers, with dedicated channels for feedback, discussions, and submitting new resource ideas.</p></div></div></div></div>
+            </div>
+            <div data-accordion-status="not-active" role="listitem" class="faq__item w-dyn-item">
+              <div data-accordion-toggle="" class="faq__item-top"><h3 class="p-l u--fw-medium">Is there a free trial or demo version I can explore first?</h3><div class="faq__item-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 13 13" fill="none" class="svg"><path d="M5.96149 12.0996V6.99217H0.839844V5.20705H5.96149V0.0996094H7.74294V5.20705H12.8398V6.99217H7.74294V12.0996H5.96149Z" fill="currentColor"></path></svg></div></div>
+              <div class="faq__item-bottom"><div class="faq__item-bottom-wrap"><div class="faq__item-bottom-content"><div class="rich-text w-richtext"><p>Yes! We have a free demo that currently includes 20 resources from the Vault. You can explore them right away and get a feel for how CX Technology works. <a href="/plans/">Sign up here</a> to try it out.</p></div></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div data-collection-status="not-active" data-faq-collection="Account" class="faq__collection w-dyn-list">
+          <div data-accordion-css-init="" data-accordion-close-siblings="true" role="list" class="faq__list w-dyn-items">
+            <div data-accordion-status="not-active" role="listitem" class="faq__item w-dyn-item">
+              <div data-accordion-toggle="" class="faq__item-top"><h3 class="p-l u--fw-medium">Can I still use the resources when I cancel my membership?</h3><div class="faq__item-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 13 13" fill="none" class="svg"><path d="M5.96149 12.0996V6.99217H0.839844V5.20705H5.96149V0.0996094H7.74294V5.20705H12.8398V6.99217H7.74294V12.0996H5.96149Z" fill="currentColor"></path></svg></div></div>
+              <div class="faq__item-bottom"><div class="faq__item-bottom-wrap"><div class="faq__item-bottom-content"><div class="rich-text w-richtext"><p>Yes. When you cancel, you keep access until the end of your current billing period. After that, your access to the CX Vault and Dashboard ends.<br /></p><p>Resources that were legitimately implemented in personal or client projects during your active membership may continue to be used in those projects. You may not download or store used and unused Resources outside the CX Vault for future use, redistribution, or resale.</p></div></div></div></div>
+            </div>
+            <div data-accordion-status="not-active" role="listitem" class="faq__item w-dyn-item">
+              <div data-accordion-toggle="" class="faq__item-top"><h3 class="p-l u--fw-medium">Do you have a team, studio or agency plan?</h3><div class="faq__item-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 13 13" fill="none" class="svg"><path d="M5.96149 12.0996V6.99217H0.839844V5.20705H5.96149V0.0996094H7.74294V5.20705H12.8398V6.99217H7.74294V12.0996H5.96149Z" fill="currentColor"></path></svg></div></div>
+              <div class="faq__item-bottom"><div class="faq__item-bottom-wrap"><div class="faq__item-bottom-content"><div class="rich-text w-richtext"><p>We do indeed! Head to the <a href="/plans/">pricing page</a>, and use the toggle above the pricing cards to switch to the team plan.</p></div></div></div></div>
+            </div>
+            <div data-accordion-status="not-active" role="listitem" class="faq__item w-dyn-item">
+              <div data-accordion-toggle="" class="faq__item-top"><h3 class="p-l u--fw-medium">Is there a refund policy for purchases?</h3><div class="faq__item-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 13 13" fill="none" class="svg"><path d="M5.96149 12.0996V6.99217H0.839844V5.20705H5.96149V0.0996094H7.74294V5.20705H12.8398V6.99217H7.74294V12.0996H5.96149Z" fill="currentColor"></path></svg></div></div>
+              <div class="faq__item-bottom"><div class="faq__item-bottom-wrap"><div class="faq__item-bottom-content"><div class="rich-text w-richtext"><p>Refunds may be available under certain conditions. Because our product is digital and access is provided immediately after purchase, refund eligibility is limited. If you’re unsatisfied or experience an issue with your purchase, <a href="mailto:{{ site.email }}">please contact us</a> within 7 days of your account creation date, and we’ll work with you to find a resolution. Please note that this 7-day refund window applies only to the initial account creation period and does not reset with renewals or subsequent billing periods.</p></div></div></div></div>
+            </div>
+            <div data-accordion-status="not-active" role="listitem" class="faq__item w-dyn-item">
+              <div data-accordion-toggle="" class="faq__item-top"><h3 class="p-l u--fw-medium">Can I change my plan later?</h3><div class="faq__item-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 13 13" fill="none" class="svg"><path d="M5.96149 12.0996V6.99217H0.839844V5.20705H5.96149V0.0996094H7.74294V5.20705H12.8398V6.99217H7.74294V12.0996H5.96149Z" fill="currentColor"></path></svg></div></div>
+              <div class="faq__item-bottom"><div class="faq__item-bottom-wrap"><div class="faq__item-bottom-content"><div class="rich-text w-richtext"><p>Yes, you can switch between quarterly and yearly billing options at any time through your account settings in the dashboard.</p><p>If you want to switch to a team account, please <a href="mailto:{{ site.email }}">email us</a> or reach out in Slack.</p></div></div></div></div>
+            </div>
+            <div data-accordion-status="not-active" role="listitem" class="faq__item w-dyn-item">
+              <div data-accordion-toggle="" class="faq__item-top"><h3 class="p-l u--fw-medium">How can I contact support if I have an issue?</h3><div class="faq__item-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 13 13" fill="none" class="svg"><path d="M5.96149 12.0996V6.99217H0.839844V5.20705H5.96149V0.0996094H7.74294V5.20705H12.8398V6.99217H7.74294V12.0996H5.96149Z" fill="currentColor"></path></svg></div></div>
+              <div class="faq__item-bottom"><div class="faq__item-bottom-wrap"><div class="faq__item-bottom-content"><div class="rich-text w-richtext"><p><a href="mailto:{{ site.email }}">Email us</a> or reach out in Slack. We’re active and try to help quickly, and the community is great for troubleshooting too. If you run into a bug, there&#x27;s usually lots of people ready to help out.</p></div></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% include "components/footer.njk" %}
+  <div data-modal-wrap="" aria-hidden="true" class="modal__group">
+    <div data-modal-bg="" class="modal__bg"></div>
+  </div>
+</main>
